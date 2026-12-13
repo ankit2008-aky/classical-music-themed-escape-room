@@ -1,3 +1,4 @@
+
 import React, { useState } from 'react'
 import img from '../../assets/practice-room.webp'
 import PianoScalesPuzzle from './puzzles/PianoScalesPuzzle'
@@ -8,14 +9,21 @@ import styles from './practice-room.module.css'
 function PracticeRoom() {
   const [activeModal, setActiveModal] = useState(null)
 
+  const closeModal = () => {
+    setActiveModal(null)
+  }
+
   const renderModalContent = () => {
     switch (activeModal) {
       case 'piano':
-        return <PianoScalesPuzzle />
+        return <PianoScalesPuzzle onComplete={closeModal} />
+
       case 'sheet-music':
-        return <KeySignaturePuzzle />
+        return <KeySignaturePuzzle onComplete={closeModal} />
+
       case 'violin':
-        return <ViolinStringsPuzzle />
+        return <ViolinStringsPuzzle onComplete={closeModal} />
+
       default:
         return null
     }
@@ -54,23 +62,26 @@ function PracticeRoom() {
       {activeModal && (
         <div
           className={styles.modalOverlay}
-          onClick={() => setActiveModal(null)}
+          onClick={closeModal}
         >
           <div
             className={styles.modalContent}
-            onClick={(e) => e.stopPropagation()}
+            onClick={(event) => event.stopPropagation()}
           >
             <div className={styles.modalHeader}>
               <button
+                type="button"
                 className={styles.closeButton}
-                onClick={() => setActiveModal(null)}
+                onClick={closeModal}
                 aria-label="Close puzzle"
               >
                 ×
               </button>
             </div>
 
-            <div className={styles.modalBody}>{renderModalContent()}</div>
+            <div className={styles.modalBody}>
+              {renderModalContent()}
+            </div>
           </div>
         </div>
       )}

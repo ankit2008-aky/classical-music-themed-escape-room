@@ -34,3 +34,31 @@ button {
 button:hover {
   border-color: #555;
 }
+@keyframes shake {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+
+  20%,
+  60% {
+    transform: translateX(-6px);
+  }
+
+  40%,
+  80% {
+    transform: translateX(6px);
+  }
+}
+
+.wrong-answer {
+  animation: shake 300ms ease-in-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wrong-answer {
+    animation: none;
+    outline: 2px solid #e05252;
+    outline-offset: 3px;
+  }
+}

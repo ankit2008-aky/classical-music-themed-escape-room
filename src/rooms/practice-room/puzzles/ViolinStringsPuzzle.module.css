@@ -1,5 +1,16 @@
+
 .violinStringsPuzzle {
   text-align: center;
+  padding: 10px;
+}
+
+.violinStringsPuzzle h2 {
+  margin-bottom: 12px;
+}
+
+.violinStringsPuzzle p {
+  margin: 12px 0;
+  line-height: 1.5;
 }
 
 .violinContainer {
@@ -242,44 +253,64 @@
 
 .violinString {
   position: absolute;
-  top: 25px;
+  top: 20px;
   left: 50%;
-  width: 1.5px;
-  height: 255px;
-  background: #c0c0c0;
+  width: 44px;
+  height: 270px;
+  padding: 0;
+  border: none;
+  border-radius: 8px;
+  background: transparent;
+  transform: translateX(-50%);
   z-index: 13;
+  cursor: pointer;
+  touch-action: manipulation;
 }
 
-.string1 {
-  transform: translateX(-14px);
+.violinString::before {
+  content: '';
+  position: absolute;
+  top: 5px;
+  bottom: 5px;
+  left: 50%;
+  width: 1.5px;
+  transform: translateX(-50%);
+  background: #c0c0c0;
+  pointer-events: none;
+}
+
+.string1::before {
   background: #e0e0e0;
 }
 
-.string2 {
-  transform: translateX(-5px);
+.string2::before {
   background: #d0d0d0;
 }
 
-.string3 {
-  transform: translateX(5px);
+.string3::before {
   background: #c9a779;
 }
 
-.string4 {
-  transform: translateX(14px);
+.string4::before {
   background: #b89968;
 }
 
-.violinString::after {
-  content: '';
-  position: absolute;
-  bottom: 6px;
-  left: 50%;
-  transform: translateX(-50%);
-  width: 7px;
-  height: 7px;
-  background: #3b3b3b;
-  border-radius: 50%;
-  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.4);
-  z-index: 14;
+.violinString:focus-visible {
+  outline: 3px solid #4a90e2;
+  outline-offset: 2px;
+}
+
+.violinString:disabled {
+  cursor: default;
+  opacity: 0.8;
+}
+
+@media (max-width: 375px) {
+  .violinContainer {
+    max-width: 100%;
+  }
+
+  .violinString {
+    width: 44px;
+  }
 }

@@ -1,5 +1,79 @@
+
 .keySignaturePuzzle {
   text-align: center;
-  font-size: 1.2rem;
-  line-height: 1.6;
+  padding: 10px;
+}
+
+.keySignaturePuzzle h2 {
+  margin-bottom: 12px;
+}
+
+.keySignaturePuzzle p {
+  margin: 10px 0;
+}
+
+.clues {
+  margin: 20px auto;
+  line-height: 1.8;
+}
+
+.codeDisplay {
+  margin: 20px auto;
+  padding: 14px;
+  max-width: 200px;
+  border: 2px solid #b89b62;
+  border-radius: 8px;
+  background: #242424;
+  color: #fff;
+  font-size: 1.8rem;
+  font-weight: 700;
+  letter-spacing: 8px;
+}
+
+.keypad {
+  display: grid;
+  grid-template-columns: repeat(3, 60px);
+  justify-content: center;
+  gap: 10px;
+  margin: 20px 0;
+}
+
+.keypad button {
+  min-height: 50px;
+  background: #333;
+  border: 1px solid #b89b62;
+  color: white;
+  font-size: 1.1rem;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.keypad button:hover:not(:disabled) {
+  background: #555;
+}
+
+.keypad button:focus-visible,
+.openButton:focus-visible {
+  outline: 3px solid #4a90e2;
+  outline-offset: 3px;
+}
+
+.keypad button:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+.openButton {
+  min-width: 130px;
+  padding: 12px 24px;
+  background: #8b6b36;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.openButton:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
 }
