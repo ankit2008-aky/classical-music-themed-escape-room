@@ -5,6 +5,7 @@ import useWrongAnswer from './useWrongAnswer'
 
 const notes = ['C', 'D', 'E', 'F', 'G', 'A', 'B', 'C']
 const correctSequence = ['C', 'D', 'G', 'A']
+const targetPositions = [0, 1, 4, 5]
 
 function PianoScalesPuzzle({ onComplete }) {
   const [progress, setProgress] = useState(0)
@@ -53,14 +54,9 @@ function PianoScalesPuzzle({ onComplete }) {
 
       <div className={styles.scaleDisplay} aria-live="polite">
         {notes.map((note, index) => {
-          const isTargetNote = correctSequence.includes(note)
-          const targetIndex = correctSequence.indexOf(note)
-
-          const isCompleted = isTargetNote && targetIndex < progress
-
-          // Keep the final repeated C visible.
+          const targetIndex = targetPositions.indexOf(index)
           const shouldHide =
-            isTargetNote && targetIndex >= 0 && !isCompleted
+            targetIndex !== -1 && targetIndex >= progress
 
           return (
             <span key={`${note}-${index}`}>

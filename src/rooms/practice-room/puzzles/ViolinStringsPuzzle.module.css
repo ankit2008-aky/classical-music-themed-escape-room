@@ -245,12 +245,12 @@
   left: -2px;
 }
 
-/* Interactive violin strings - non-overlapping hit areas */
+/* Interactive violin strings - separate clickable areas */
 
 .violinString {
   position: absolute;
   top: 20px;
-  width: 6px;
+  width: 36px;
   height: 270px;
   padding: 0;
   border: none;
@@ -274,37 +274,15 @@
   pointer-events: none;
 }
 
-.string1 {
-  left: calc(50% - 12px);
-}
+.string1 { left: calc(50% - 60px); }
+.string2 { left: calc(50% - 20px); }
+.string3 { left: calc(50% + 20px); }
+.string4 { left: calc(50% + 60px); }
 
-.string2 {
-  left: calc(50% - 4px);
-}
-
-.string3 {
-  left: calc(50% + 4px);
-}
-
-.string4 {
-  left: calc(50% + 12px);
-}
-
-.string1::before {
-  background: #e0e0e0;
-}
-
-.string2::before {
-  background: #d0d0d0;
-}
-
-.string3::before {
-  background: #c9a779;
-}
-
-.string4::before {
-  background: #b89968;
-}
+.string1::before { background: #e0e0e0; }
+.string2::before { background: #d0d0d0; }
+.string3::before { background: #c9a779; }
+.string4::before { background: #b89968; }
 
 .violinString:focus-visible {
   outline: 3px solid #4a90e2;
@@ -322,6 +300,11 @@
   }
 
   .violinString {
-    width: 6px;
+    width: 32px;
   }
+
+  .string1 { left: calc(50% - 48px); }
+  .string2 { left: calc(50% - 16px); }
+  .string3 { left: calc(50% + 16px); }
+  .string4 { left: calc(50% + 48px); }
 }

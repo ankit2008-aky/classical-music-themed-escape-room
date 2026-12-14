@@ -34,8 +34,15 @@ function KeySignaturePuzzle({ onComplete }) {
   const handleKeyDown = (event) => {
     if (isSolved || isWrong) return
 
-    // Prevent keyboard events from keypad buttons
-    // from being processed again by the parent.
+    // Submit a complete code when Enter is pressed,
+    // even if a keypad button currently has focus.
+    if (event.key === 'Enter' && code.length === 4) {
+      event.preventDefault()
+      checkCode()
+      return
+    }
+
+    // Let focused keypad buttons handle their normal activation.
     if (event.target !== event.currentTarget) return
 
     if (event.key >= '0' && event.key <= '9') {
@@ -45,7 +52,6 @@ function KeySignaturePuzzle({ onComplete }) {
       event.preventDefault()
       setCode((previous) => previous.slice(0, -1))
     } else if (event.key === 'Enter') {
-      event.preventDefault()
       checkCode()
     }
   }

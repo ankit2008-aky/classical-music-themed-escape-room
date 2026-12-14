@@ -16,15 +16,9 @@ function useWrongAnswer(resetAttempt) {
   useEffect(() => {
     if (!isWrong) return undefined
 
-    const prefersReducedMotion = window.matchMedia(
-      '(prefers-reduced-motion: reduce)',
-    ).matches
-
-    if (!prefersReducedMotion) return undefined
-
     const timer = setTimeout(() => {
       setIsWrong(false)
-    }, 500)
+    }, 300)
 
     return () => clearTimeout(timer)
   }, [isWrong])
