@@ -245,12 +245,12 @@
   left: -2px;
 }
 
-/* Interactive violin strings - separate hit areas */
+/* Interactive violin strings - non-overlapping hit areas */
 
 .violinString {
   position: absolute;
   top: 20px;
-  width: 12px;
+  width: 6px;
   height: 270px;
   padding: 0;
   border: none;
@@ -322,6 +322,6 @@
   }
 
   .violinString {
-    width: 12px;
+    width: 6px;
   }
 }
