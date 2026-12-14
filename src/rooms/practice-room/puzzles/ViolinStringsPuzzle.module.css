@@ -27,9 +27,7 @@
   left: 50%;
   transform: translateX(-50%);
   background: radial-gradient(circle at 50% 40%, #a0735c, #6b4423);
-  box-shadow:
-    inset 0 0 25px rgba(0, 0, 0, 0.35),
-    0 1px 3px rgba(0, 0, 0, 0.4);
+  box-shadow: inset 0 0 25px rgba(0, 0, 0, 0.35), 0 1px 3px rgba(0, 0, 0, 0.4);
 }
 
 .violinBodyUpper {
@@ -38,7 +36,6 @@
   height: 95px;
   border-radius: 50%;
   z-index: 2;
-  background-color: #7a502e;
 }
 
 .violinBodyLower {
@@ -47,7 +44,6 @@
   height: 115px;
   border-radius: 50%;
   z-index: 2;
-  background-color: #7a502e;
 }
 
 .violinWaist {
@@ -56,7 +52,6 @@
   height: 75px;
   border-radius: 50%;
   z-index: 3;
-  background-color: #7a502e;
 }
 
 .violinCBoutLeft,
@@ -181,7 +176,6 @@
   height: 14px;
   background: #1a0f08;
   border-radius: 50%;
-  box-shadow: inset 0 1px 4px rgba(255, 255, 255, 0.2);
   z-index: 10;
 }
 
@@ -251,11 +245,12 @@
   left: -2px;
 }
 
+/* Interactive violin strings - separate hit areas */
+
 .violinString {
   position: absolute;
   top: 20px;
-  left: 50%;
-  width: 44px;
+  width: 12px;
   height: 270px;
   padding: 0;
   border: none;
@@ -277,6 +272,22 @@
   transform: translateX(-50%);
   background: #c0c0c0;
   pointer-events: none;
+}
+
+.string1 {
+  left: calc(50% - 12px);
+}
+
+.string2 {
+  left: calc(50% - 4px);
+}
+
+.string3 {
+  left: calc(50% + 4px);
+}
+
+.string4 {
+  left: calc(50% + 12px);
 }
 
 .string1::before {
@@ -311,6 +322,6 @@
   }
 
   .violinString {
-    width: 44px;
+    width: 12px;
   }
 }

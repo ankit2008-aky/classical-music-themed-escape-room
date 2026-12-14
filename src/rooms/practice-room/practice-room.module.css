@@ -1,3 +1,4 @@
+
 .practiceRoom {
   display: flex;
   flex-direction: column;
@@ -69,24 +70,28 @@
 
 .modalOverlay {
   position: fixed;
-  top: 0;
-  left: 0;
+  inset: 0;
   width: 100%;
   height: 100%;
   background-color: rgba(0, 0, 0, 0.7);
   display: flex;
   justify-content: center;
   align-items: center;
+  padding: 16px;
+  box-sizing: border-box;
   z-index: 1000;
+  overflow-y: auto;
 }
 
 .modalContent {
   background: white;
   border-radius: 15px;
   max-width: 500px;
-  width: 90%;
-  max-height: 80%;
-  overflow: hidden;
+  width: 100%;
+  max-height: calc(100vh - 32px);
+  overflow-y: auto;
+  overflow-x: hidden;
+  overscroll-behavior: contain;
   box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
   animation: modalSlideIn 0.3s ease-out;
 }
@@ -106,6 +111,10 @@
 .modalHeader {
   display: flex;
   justify-content: flex-end;
+  background: #8b4513;
+  position: sticky;
+  top: 0;
+  z-index: 2;
 }
 
 .closeButton {
@@ -138,6 +147,8 @@
   border-radius: 0 0 15px 15px;
   font-size: 1.1rem;
   line-height: 1.6;
+  box-sizing: border-box;
+  overflow-wrap: break-word;
 }
 
 .messageBox {
@@ -149,9 +160,11 @@
   border: 2px solid #333;
   border-radius: 10px;
   padding: 20px;
-  max-width: 400px;
+  max-width: min(400px, calc(100vw - 32px));
+  max-height: calc(100vh - 32px);
+  overflow-y: auto;
   box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
-  z-index: 1000;
+  z-index: 1100;
 }
 
 .messageBox button {
@@ -204,12 +217,23 @@
   }
 
   .modalContent {
-    max-width: 90%;
-    margin: 20px;
+    max-width: 100%;
   }
 
   .modalBody {
     padding: 20px;
     font-size: 1rem;
+    min-height: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .modalContent,
+  .success {
+    animation: none;
+  }
+
+  .clickableObject {
+    transition: none;
   }
 }

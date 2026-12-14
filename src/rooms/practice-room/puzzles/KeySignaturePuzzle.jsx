@@ -17,12 +17,12 @@ function KeySignaturePuzzle({ onComplete }) {
     useWrongAnswer(resetAttempt)
 
   const handleDigit = (digit) => {
-    if (isSolved || code.length >= 4) return
+    if (isSolved || isWrong || code.length >= 4) return
     setCode((previous) => previous + digit)
   }
 
   const checkCode = () => {
-    if (code.length !== 4 || isSolved) return
+    if (code.length !== 4 || isSolved || isWrong) return
 
     if (code === correctCode) {
       setIsSolved(true)
@@ -32,12 +32,20 @@ function KeySignaturePuzzle({ onComplete }) {
   }
 
   const handleKeyDown = (event) => {
+    if (isSolved || isWrong) return
+
+    // Prevent keyboard events from keypad buttons
+    // from being processed again by the parent.
+    if (event.target !== event.currentTarget) return
+
     if (event.key >= '0' && event.key <= '9') {
       event.preventDefault()
       handleDigit(event.key)
     } else if (event.key === 'Backspace') {
+      event.preventDefault()
       setCode((previous) => previous.slice(0, -1))
     } else if (event.key === 'Enter') {
+      event.preventDefault()
       checkCode()
     }
   }
@@ -85,7 +93,7 @@ function KeySignaturePuzzle({ onComplete }) {
               key={digit}
               type="button"
               onClick={() => handleDigit(digit)}
-              disabled={isSolved}
+              disabled={isSolved || isWrong}
             >
               {digit}
             </button>
@@ -97,7 +105,7 @@ function KeySignaturePuzzle({ onComplete }) {
         type="button"
         className={styles.openButton}
         onClick={checkCode}
-        disabled={code.length !== 4 || isSolved}
+        disabled={code.length !== 4 || isSolved || isWrong}
       >
         Open
       </button>
